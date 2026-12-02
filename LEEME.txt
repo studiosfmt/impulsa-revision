@@ -1,0 +1,29 @@
+MAQUETA NAVEGABLE · IMPULSA RESULTORÍA · EMBUDO (DICIEMBRE)
+===========================================================
+
+CÓMO SUBIRLA
+1. Sube TODA esta carpeta a una ruta del servidor (por ejemplo /revision-impulsa/) manteniendo css, js e img.
+2. Abre https://tu-dominio/revision-impulsa/index.html
+3. No se indexa (noindex y robots.txt). Es solo para revisar el diseño.
+
+LAS 3 PÁGINAS
+- index.html          Landing con formulario en el hero y en el cierre.
+- gracias.html        Confirmación: «Te llamamos hoy».
+- no-calificado.html  Descualificación.
+
+QUÉ ES SIMULADO
+- El formulario no guarda ni envía datos. En el sitio real lo pone GoHighLevel.
+- Aceptación: Sociedad -> 300.000 € o más -> datos -> gracias.html
+- Negación: Autónomo o particular, o menos de 300.000 € -> no-calificado.html (sin pedir datos)
+
+IMÁGENES
+- Fernando: foto real. Jorge: hueco con el símbolo, a la espera de su foto.
+- El resto son escenas de ambiente generadas con IA, sin rostros: necesitan visto bueno.
+- El logo es el redibujado provisional; falta el original vectorial.
+
+PENDIENTE DEL CLIENTE
+- Jorge: foto, bio y n.º de colegiado. Fernando: n.º de colegiado. Foto de los dos y de la fachada.
+- Teléfono del CRM (mientras falte, la línea «Te llamamos desde…» queda oculta).
+- Logo original, reseñas de Google, horario de oficina, titular legal y NIF del pie.
+- Confirmar: «consultoría» en gracias frente a «consulta» en la landing (se dejó como en el documento).
+- Confirmar si «Cookies» tiene página propia: hoy los tres enlaces legales van a la misma URL.
