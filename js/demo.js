@@ -57,7 +57,7 @@
         });
         body.appendChild(opts); next.disabled = ans[q.id] == null;
       }
-      next.innerHTML = (q.contact ? 'Enviar y continuar' : 'Siguiente') + ARROW;
+      next.innerHTML = (q.contact ? 'Quiero que valoréis mi caso' : 'Siguiente') + ARROW;
       back.parentElement.hidden = step === 0;
     }
     next.addEventListener('click', function () {
