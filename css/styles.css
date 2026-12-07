@@ -173,10 +173,21 @@ html { scroll-behavior: smooth; }
 .imp .person__ph--hold img { width: 30%; height: auto; }
 .imp .person h3 { margin-top: 24px; font-size: clamp(1.5rem, 2.2vw, 1.9rem); line-height: 1.2; letter-spacing: -.012em; }
 .imp .person p { margin-top: 12px; color: var(--muted); font-size: 1.06rem; }
-.imp .person .person__quote { margin-top: 18px; padding-left: 18px; border-left: 2px solid var(--beige); color: var(--brown); font-size: clamp(1.12rem, 1.5vw, 1.28rem); line-height: 1.45; }
 .imp .quote { margin-top: clamp(48px, 6vw, 88px); background: var(--paper); border-radius: 10px; padding: clamp(32px, 5vw, 72px); }
 .imp .quote p { font-size: clamp(1.5rem, 2.7vw, 2.2rem); line-height: 1.32; letter-spacing: -.012em; max-width: 46ch; text-wrap: pretty; }
-.imp .quote cite { display: block; margin-top: 22px; font-style: normal; color: var(--muted); }
+.imp .quote figcaption { display: block; margin-top: 22px; font-style: normal; color: var(--muted); }
+/* Las frases ocupan la misma celda: el bloque toma la altura de la más larga y no salta */
+.imp .quote[data-quotes] { display: grid; }
+.imp .quote__item { grid-area: 1 / 1; opacity: 0; visibility: hidden; transform: translateY(10px); transition: opacity .7s var(--ease), transform .7s var(--ease), visibility 0s .7s; }
+.imp .quote__item.is-on { opacity: 1; visibility: visible; transform: none; transition: opacity .7s var(--ease) .15s, transform .7s var(--ease) .15s; }
+.imp .quote__dots { display: flex; gap: 6px; margin-top: 26px; margin-left: -8px; }
+.imp .quote__dots button { position: relative; width: 52px; height: 44px; padding: 0; background: none; border: 0; }
+.imp .quote__dots button::before, .imp .quote__dots button::after { content: ""; position: absolute; left: 8px; right: 8px; top: 20px; height: 3px; border-radius: 3px; background: var(--line); }
+.imp .quote__dots button::after { background: var(--brown); transform: scaleX(0); transform-origin: left; }
+.imp .quote__dots button[aria-pressed="true"]::after { transform: scaleX(1); }
+.imp .quote[data-quotes].is-auto .quote__dots button[aria-pressed="true"]::after { animation: frase var(--quote-ms, 7000ms) linear forwards; }
+.imp .quote[data-quotes].is-paused .quote__dots button[aria-pressed="true"]::after { animation-play-state: paused; }
+@keyframes frase { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 .imp .office { margin-top: clamp(40px, 5vw, 72px); display: grid; gap: 24px; align-items: center; }
 .imp .office h3 { font-size: clamp(1.4rem, 2vw, 1.75rem); line-height: 1.2; }
 .imp .office address { margin-top: 10px; font-style: normal; font-size: 1.14rem; color: var(--muted); }

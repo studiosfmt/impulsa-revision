@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@600&family=Questrial&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/styles.css?v=1796646343">
+<link rel="stylesheet" href="css/styles.css?v=1796646561">
 </head>
 <body>
 <div class="imp" id="imp">
@@ -252,7 +252,6 @@
         <div class="person__ph person__ph--hold" aria-hidden="true"><img src="img/simbolo.png" alt=""></div>
         <h3>Jorge Mollá, abogado.</h3>
         <p>Abogado del Colegio de Abogados de Valencia (colegiado n.º 12.812) y mediador mercantil. Conoce la crisis de empresa desde dentro: fue diez años director jurídico de un grupo de construcción y vivió su concurso en primera persona, hasta la venta de la unidad productiva. También ha sido gerente de una empresa industrial: sabe lo que es atender una nómina cuando la tesorería no alcanza. Dirige Impulsa Resultoría desde 2017.</p>
-        <p class="person__quote">«Primero vamos a analizar toda la documentación y a ver qué alternativas hay».</p>
       </article>
       <!-- PENDIENTE: n.º de colegiado de Fernando -->
       <article class="person reveal">
@@ -261,10 +260,12 @@
         <p>Economista colegiado desde 1994 y administrador concursal desde 2004, con más de 80 concursos. Ha dirigido empresas industriales y agrícolas: conoce el problema también desde el otro lado de la mesa. Su especialidad es que la actividad continúe, vender unidades productivas y conservar el empleo.</p>
       </article>
     </div>
-    <blockquote class="quote reveal" style="background:#fff">
-      <p>«Conocer una empresa desde dentro es fundamental para saber cómo ayudarla a salir de una situación de dificultad».</p>
-      <cite>Fernando Escrivá</cite>
-    </blockquote>
+    <!-- Frases del equipo: alternan solas cada 7 s (js/main.js?v=1796646561 · data-quotes) -->
+    <div class="quote reveal" style="background:#fff" data-quotes role="region" aria-roledescription="carrusel" aria-label="Frases del equipo">
+      <figure class="quote__item is-on"><blockquote><p>«Primero vamos a analizar toda la documentación y a ver qué alternativas hay».</p></blockquote><figcaption>Jorge Mollá</figcaption></figure>
+      <figure class="quote__item"><blockquote><p>«Conocer una empresa desde dentro es fundamental para saber cómo ayudarla a salir de una situación de dificultad».</p></blockquote><figcaption>Fernando Escrivá</figcaption></figure>
+      <div class="quote__dots"><button type="button" aria-label="Frase de Jorge Mollá" aria-pressed="true"></button><button type="button" aria-label="Frase de Fernando Escrivá" aria-pressed="false"></button></div>
+    </div>
     <div class="office">
       <div class="reveal"><h3>Despacho</h3><address>Av. Blasco Ibáñez 2, 1.º,<br>46650 Canals (Valencia)</address><p class="office__remote"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5" />
   <rect x="2" y="6" width="14" height="12" rx="2" /></svg><span>Y por videollamada, desde cualquier punto.</span></p></div>
@@ -334,7 +335,7 @@
 <a class="sticky-cta" href="#reserva" id="cta-fijo">Quiero que valoréis mi caso <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14" />
   <path d="m12 5 7 7-7 7" /></svg></a>
 </div>
-<script src="js/main.js?v=1796646343" defer></script>
-<script src="js/demo.js?v=1796646343" defer></script>
+<script src="js/main.js?v=1796646561" defer></script>
+<script src="js/demo.js?v=1796646561" defer></script>
 </body>
 </html>

@@ -92,6 +92,34 @@
     new IntersectionObserver(function (e) { vis.fin = e[0].isIntersecting; sync(); }, { threshold: .05 }).observe(fin);
   }
 
+  /* ── Frases del equipo: alternan cada 7 s; se pausan con el ratón encima o con el foco, y solo corren a la vista ── */
+  var qb = $('[data-quotes]');
+  if (qb) {
+    var qs = $$('.quote__item', qb), qd = $$('.quote__dots button', qb), qi = 0, qt = null, MS = 7000, seen = false, hold = false;
+    qb.style.setProperty('--quote-ms', MS + 'ms');
+    var restartBar = function () { if (qb.classList.contains('is-auto')) { qb.classList.toggle('is-auto', false); void qb.offsetWidth; qb.classList.toggle('is-auto', true); } };
+    var show = function (n) {
+      qi = (n + qs.length) % qs.length;
+      qs.forEach(function (x, k) { x.classList.toggle('is-on', k === qi); x.setAttribute('aria-hidden', k !== qi); });
+      qd.forEach(function (b, k) { b.setAttribute('aria-pressed', k === qi); });
+      restartBar();
+    };
+    var stop = function () { clearInterval(qt); qt = null; };
+    var run = function () {
+      stop();
+      if (reduce || !seen || hold) { qb.classList.toggle('is-paused', hold); return; }
+      qb.classList.toggle('is-auto', true); qb.classList.toggle('is-paused', false);
+      qt = setInterval(function () { show(qi + 1); }, MS);
+    };
+    qd.forEach(function (b, k) { b.addEventListener('click', function () { show(k); run(); }); });
+    qb.addEventListener('mouseenter', function () { hold = true; run(); });
+    qb.addEventListener('mouseleave', function () { hold = false; run(); });
+    qb.addEventListener('focusin', function () { hold = true; run(); });
+    qb.addEventListener('focusout', function () { hold = false; run(); });
+    if (canIO) new IntersectionObserver(function (e) { seen = e[0].isIntersecting; run(); }, { threshold: .4 }).observe(qb);
+    show(0);
+  }
+
   /* ── FAQ: una abierta a la vez ── */
   var det = $$('.faq details');
   det.forEach(function (d) { d.addEventListener('toggle', function () { if (d.open) det.forEach(function (o) { if (o !== d) o.open = false; }); }); });
